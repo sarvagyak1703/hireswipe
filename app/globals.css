@@ -2,26 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── 3D card flip ── */
+.perspective-1000 { perspective: 1000px; }
+.transform-style-3d { transform-style: preserve-3d; }
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
+.rotate-y-180 { transform: rotateY(180deg); }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ── Approve / Reject ring ── */
+.ring-approve { box-shadow: 0 0 0 2px #16a34a; }
+.ring-reject  { box-shadow: 0 0 0 2px #dc2626; }
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f7f5;
+  color: #191919;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d1ce; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #b0b0ad; }
+
+/* ── Dot grid (review page background texture) ── */
+.dot-grid {
+  background-color: #f0f0ee;
+  background-image: radial-gradient(circle, #c8c8c4 1px, transparent 1px);
+  background-size: 22px 22px;
 }
